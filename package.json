@@ -1,0 +1,13 @@
+{
+  "name": "anlan-financial-guardian-public",
+  "version": "1.0.0",
+  "description": "安澜公开版：本地证据整理、未知项确认与行动卡，非案件定性工具。",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "audit:release": "node scripts/audit-release.mjs"
+  }
+}

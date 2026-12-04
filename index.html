@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="安澜公开版：证据、反向线索、未知和下一步。本地整理，不调用模型，不对案件定性。">
+  <title>安澜 · 证据整理公开版</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#material">跳到材料输入</a>
+  <header><div><strong>安澜</strong><span>金融消费者保护 · 公开版</span></div><a href="https://github.com/UUUU892/anlan-financial-guardian-public" target="_blank" rel="noopener noreferrer">查看源码 ↗</a></header>
+  <main>
+    <section class="intro"><p class="eyebrow">证据优先 · 未知保留 · 行动在前</p><h1>先把事情理清楚，<br>不用急着下结论。</h1><p>这不是自动判案页面。选取原文、确认状态，整理一张自己能用的行动卡。</p><span class="badge">仅在当前页面处理 · 不调用云端模型 · 不自动保存</span></section>
+    <div class="workspace">
+      <section class="panel"><div class="section-title"><h2>1. 放入材料</h2><button id="example" type="button">加载合成示例</button></div>
+        <label for="material">先删去姓名、账户、验证码等敏感信息</label><textarea id="material" maxlength="12000" rows="7" placeholder="粘贴一句对方的要求，或你想整理的情况……" aria-describedby="privacy-note"></textarea>
+        <p id="privacy-note" class="hint">格式遮蔽不保证匿名化；请自行检查。页面刷新或关闭后不会保留材料。</p>
+        <div class="tools"><button id="mask" type="button">遮蔽常见敏感格式</button><span id="count" class="hint">0 / 12000</span></div>
+        <fieldset><legend>2. 只确认你知道的状态</legend><div id="states"></div></fieldset>
+        <h3>3. 选中原文，再标注</h3><p class="hint">标注是你的判断线索，不是已认证事实；反向线索不能抵消已经发生的暴露。</p>
+        <div class="tools"><button type="button" data-kind="evidence">加入证据</button><button type="button" data-kind="counter">加入反向线索</button><button type="button" data-kind="unknown">加入未知</button></div>
+        <ul id="annotations" class="annotations" aria-label="已标注的原文"></ul>
+        <div class="tools primary-tools"><button id="organize" type="button" class="primary">整理下一步 →</button><button id="clear" type="button">清空本次材料</button></div><p id="status" role="status" aria-live="polite"></p>
+      </section>
+      <section class="panel result" aria-labelledby="result-title"><div class="section-title"><h2 id="result-title">行动卡</h2><button id="export" type="button" disabled>导出 Markdown</button></div><p id="empty">先填写材料并整理，这里会先显示行动，再展示依据与未知。</p><div id="result" hidden></div></section>
+    </div>
+    <details class="panel knowledge"><summary>公开科普与来源边界</summary><p id="knowledge-summary"></p><div id="knowledge"></div><details><summary>查看8个来源登记入口</summary><p class="hint">未完成独立完整核验，不代表已逐句支持科普内容。</p><ul id="sources"></ul></details></details>
+    <footer>原型用途，不是金融、法律或心理专业结论；不承诺追回，不执行报警或止付。<br>面临人身紧急危险时，请联系现场可信的人和当地求助渠道。</footer>
+  </main>
+</body>
+</html>
